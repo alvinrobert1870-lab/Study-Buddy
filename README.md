@@ -8,19 +8,26 @@ An AI study buddy built with Serverpod (Dart backend) and Flutter. Paste your no
 - Google Gemini API
 
 ## Setup
-1. Install Flutter, Docker Desktop, and the Serverpod CLI: `dart pub global activate serverpod_cli`
+1. Install Flutter, Docker Desktop, and the Serverpod CLI:
+   ```
+   dart pub global activate serverpod_cli
+   ```
 2. Get a free Gemini API key at https://aistudio.google.com/apikey
 3. In `my_app_server/config/`, copy `passwords.example.yaml` to `passwords.yaml` and set `geminiKey` to your key.
 
 ## Run
-Server (terminal 1):
-    cd my_app_server
-    docker compose up --detach
-    dart bin/main.dart --apply-migrations
+Terminal 1 (server):
+```
+cd my_app_server
+docker compose up --detach
+dart bin/main.dart --apply-migrations
+```
 
-App (terminal 2):
-    cd my_app_flutter
-    flutter run -d edge
+Terminal 2 (app):
+```
+cd my_app_flutter
+flutter run -d edge
+```
 
 ## Project structure
 - `my_app_server/`: backend, including the AI endpoint in `lib/src/endpoints/study_endpoint.dart`
